@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
+import Avatar from '@/app/components/Avatar'
 
 // Realistic ground with streets and parks
 function CityGround() {
@@ -635,19 +636,6 @@ function CityUI() {
                     </div>
                 </div>
             </div>
-
-            {/* Bottom status bar */}
-            <div className="absolute bottom-0 left-0 right-0 p-4 pointer-events-auto">
-                <div className="bg-gray-800 bg-opacity-90 backdrop-blur-md rounded-lg p-3 text-white">
-                    <div className="flex justify-between items-center text-sm">
-                        <span>🏙️ Mixed-Use Development</span>
-                        <span>🌳 30% Green Space</span>
-                        <span>🚶‍♂️ Walkable Design</span>
-                        <span>🚗 Smart Traffic</span>
-                        <span>📡 Connected Infrastructure</span>
-                    </div>
-                </div>
-            </div>
         </div>
     );
 }
@@ -659,9 +647,13 @@ export default function RealisticSmartCity() {
             <Canvas
                 camera={{ position: [30, 20, 30], fov: 60 }}
                 gl={{ antialias: true, alpha: false }}
-                shadows
-            >
+                shadows>
                 <Scene />
+                <Avatar
+                    url="https://models.readyplayer.me/6881a506f09af2f1825a215e.glb"
+                    position={[10, 0, 20]}
+                    scale={1.5}
+                />
                 <OrbitControls
                     enablePan={true}
                     enableZoom={true}
@@ -676,3 +668,4 @@ export default function RealisticSmartCity() {
         </div>
     );
 }
+
